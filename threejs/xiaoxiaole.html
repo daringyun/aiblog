@@ -119,6 +119,22 @@
     display: flex; gap: 6px;
   }
 
+  /* 返回首页：左下角固定，z-index 高于所有遮罩层(12)，暂停/结束时也能点 */
+  #homeBtn {
+    position: fixed; left: 9px; bottom: 9px; z-index: 20;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 10px;
+    font-size: 11px; font-weight: 700; letter-spacing: .3px;
+    color: #e2f0ff; text-decoration: none; white-space: nowrap;
+    background: linear-gradient(180deg, rgba(72, 124, 224, .84), rgba(32, 58, 138, .84));
+    border: 1px solid rgba(130, 180, 255, .38);
+    box-shadow: 0 4px 14px rgba(40, 90, 220, .32), inset 0 1px 0 rgba(255, 255, 255, .22);
+    transition: transform .12s ease, filter .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #homeBtn:hover { filter: brightness(1.22); }
+  #homeBtn:active { transform: scale(.93); }
+
   /* 通用按钮样式：渐变背景 + 内高光 + 发光阴影 */
   button {
     pointer-events: auto; cursor: pointer; outline: none;
@@ -337,6 +353,9 @@
       <button id="endBtn">⏹ 结束</button>
     </div>
   </div>
+
+  <!-- 返回首页：左下角，任何遮罩之上 -->
+  <a id="homeBtn" href="../index.html">← 返回首页</a>
 
   <!-- 暂停遮罩 -->
   <div id="overlay" class="hidden">

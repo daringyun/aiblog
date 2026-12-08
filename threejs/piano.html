@@ -27,6 +27,21 @@
   }
   .hud h1 { font-size: 17px; margin: 0 0 9px; font-weight: 600; letter-spacing: .5px; }
   .hud p { margin: 4px 0; font-size: 12px; opacity: .62; line-height: 1.75; }
+  /* 返回首页：嵌在 HUD 标题行内，外观与标题协调 */
+  .hud h1 .back-home {
+    display: inline-block;
+    margin-right: 10px; padding: 3px 12px;
+    font-size: 12px; font-weight: 600; letter-spacing: .5px;
+    color: #e8f2ff; text-decoration: none;
+    background: rgba(28, 40, 60, .74);
+    border: 1px solid rgba(120, 180, 255, .34);
+    border-radius: 999px;
+    vertical-align: middle;
+    transition: background .2s ease, border-color .2s ease;
+    /* HUD 整体 pointer-events:none，按钮要单独恢复可点击 */
+    pointer-events: auto;
+  }
+  .hud h1 .back-home:hover { background: rgba(40, 70, 120, .82); border-color: rgba(120, 180, 255, .7); }
   kbd {
     display: inline-block; padding: 1px 6px; margin: 0 1px; border-radius: 4px;
     background: rgba(255,255,255,.09);
@@ -237,7 +252,7 @@
 
 <!-- 左上角操作说明 -->
 <div class="hud">
-  <h1>🎹 88 键重锤钢琴</h1>
+  <h1><a class="back-home" href="../index.html">← 首页</a>🎹 88 键重锤钢琴</h1>
   <p>
     白键 <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd><kbd>N</kbd><kbd>M</kbd>
     &nbsp;·&nbsp;

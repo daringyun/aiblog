@@ -21,6 +21,26 @@
         /* ==================== 3D 画布容器 ==================== */
         #canvasWrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
 
+        /* ==================== 返回首页 ==================== */
+        /* 左上角固定：z-index 高于遮罩层(50)/飘字层(40)，暂停或结束时也能点击返回 */
+        #homeBtn {
+            position: fixed; top: 16px; left: 16px; z-index: 60;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 16px;
+            font-size: 12px; font-weight: 600; letter-spacing: 1px;
+            color: #cfe4ff; text-decoration: none;
+            background: rgba(8, 12, 24, 0.78);
+            border: 1px solid rgba(120, 200, 255, 0.4);
+            border-radius: 999px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 18px rgba(79, 157, 255, 0.18), 0 4px 16px rgba(0, 0, 0, 0.5);
+            transition: background 0.15s, border-color 0.15s, transform 0.15s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #homeBtn:hover { background: rgba(20, 32, 58, 0.9); border-color: rgba(120, 200, 255, 0.7); }
+        #homeBtn:active { transform: scale(0.95); }
+
         /* ==================== 棋盘拖动条 ==================== */
         /* 放在棋盘顶部外侧（由 JS 计算位置），按住可平移棋盘，
            和 OrbitControls 的旋转互不干扰（它 stopPropagation）。 */
@@ -231,6 +251,9 @@
     </style>
 </head>
 <body>
+    <!-- 返回首页：暂停/结束遮罩之上，任何状态都能点 -->
+    <a id="homeBtn" href="../index.html">← 返回首页</a>
+
     <!-- 3D 画布容器：renderer.domElement 挂到这里 -->
     <div id="canvasWrap"></div>
 

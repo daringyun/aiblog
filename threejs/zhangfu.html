@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>涨幅计算器</title>
+    <style>
+        :root {
+            --up-color: #e53935;   /* 红色代表上涨 */
+            --down-color: #43a047; /* 绿色代表下跌 */
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .calculator-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 380px;
+            box-sizing: border-box;
+        }
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+        button {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            background-color: #357abd;
+        }
+        .result-area {
+            margin-top: 1.5rem;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            display: none; /* 默认隐藏 */
+        }
+        .result-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        /* 动态涨跌颜色类 */
+        .up { color: var(--up-color); }
+        .down { color: var(--down-color); }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h2>📈 涨幅计算器</h2>
+        
+        <div class="input-group">
+            <label for="buyPrice">买入价</label>
+            <input type="number" id="buyPrice" placeholder="请输入买入价格" step="0.01" min="0">
+        </div>
+        
+        <div class="input-group">
+            <label for="currentPrice">现价</label>
+            <input type="number" id="currentPrice" placeholder="请输入当前价格" step="0.01" min="0">
+        </div>
+        
+        <button onclick="calculateChange()">计算涨幅</button>
+        
+        <div class="result-area" id="resultArea">
+            <div class="result-label">当前涨跌幅</div>
+            <div class="result-value" id="resultValue">0.00%</div>
+        </div>
+    </div>
+
+    <script>
+        function calculateChange() {
+            const buyPrice = parseFloat(document.getElementById('buyPrice').value);
+            const currentPrice = parseFloat(document.getElementById('currentPrice').value);
+            const resultArea = document.getElementById('resultArea');
+            const resultValue = document.getElementById('resultValue');
+
+            // 基础校验
+            if (isNaN(buyPrice) || isNaN(currentPrice) || buyPrice <= 0) {
+                alert("请输入有效的买入价（大于0）和现价！");
+                return;
+            }
+
+            // 计算涨幅：(现价 - 买入价) / 买入价 * 100%
+            const changePercent = ((currentPrice - buyPrice) / buyPrice) * 100;
+            
+            // 格式化输出，保留两位小数
+            let formattedChange = changePercent.toFixed(2) + "%";
+            
+            // 添加正号
+            if (changePercent > 0) {
+                formattedChange = "+" + formattedChange;
+            }
+
+            // 更新 DOM
+            resultValue.textContent = formattedChange;
+            
+            // 根据涨跌切换颜色类
+            resultValue.classList.remove('up', 'down');
+            if (changePercent > 0) {
+                resultValue.classList.add('up');
+            } else if (changePercent < 0) {
+                resultValue.classList.add('down');
+            }
+
+            // 显示结果区域
+            resultArea.style.display = 'block';
+        }
+
+        // 支持回车键快捷计算
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                calculateChange();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -170,6 +170,19 @@
     #fontToggle { font-size: 15px !important; font-weight: 700; }
     #fullscreenToggle { font-size: 16px !important; }
 
+    /* ---------------- 返回首页按钮 ---------------- */
+    /* a 标签伪装成控制栏按钮：外观与相邻按钮一致，放最前面便于一眼找到 */
+    #homeBtn {
+      background: var(--btn-bg); border: none; color: var(--text);
+      padding: 0 12px; height: 34px; min-width: 34px;
+      border-radius: 999px; font-size: 16px; font-weight: 600;
+      cursor: pointer; transition: background 0.15s, color 0.25s;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; text-decoration: none; line-height: 1;
+    }
+    #homeBtn:hover { background: var(--btn-hover); }
+    #homeBtn:active { background: var(--btn-active); }
+
     /* ---------------- 字号调节面板 ---------------- */
     #fontPanel {
       position: fixed;
@@ -405,6 +418,8 @@
 
   <!-- 顶部控制栏 -->
   <div id="controls">
+    <!-- 返回首页：放在控制栏最前面，复用按钮外观（a 标签，target 同页跳转） -->
+    <a id="homeBtn" href="../index.html" title="返回首页">⌂</a>
     <button id="prevYear" title="上一年">‹</button>
     <span id="yearLabel"></span>
     <button id="nextYear" title="下一年">›</button>

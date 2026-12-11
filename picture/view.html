@@ -113,13 +113,22 @@
 
 <div class="error" id="error">
   <b>图片加载失败</b>
-  <span>请确认链接参数 <code>?img=</code> 指向的文件存在</span>
+  <span>请确认链接参数 <code>#img=</code> 指向的文件存在</span>
 </div>
 
 <script>
 (function () {
-  var params = new URLSearchParams(location.search);
-  var name = params.get('img') || '';
+  /* 优先从 hash 读取参数（#img=xxx）。
+     部分静态托管平台会把 .html 重写为无扩展名 URL，且对带查询参数的请求
+     追加尾斜杠后返回 404，导致 ?img=xxx 打不开；hash 不会发送到服务器，
+     可绕开该问题。同时保留 ?img=xxx 兼容（本地或其他平台直链）。 */
+  var name = '';
+  if (location.hash.length > 1) {
+    name = new URLSearchParams(location.hash.slice(1)).get('img') || '';
+  }
+  if (!name) {
+    name = new URLSearchParams(location.search).get('img') || '';
+  }
 
   var img = document.getElementById('img');
   var title = document.getElementById('imgTitle');
@@ -134,11 +143,19 @@
   /* 白名单式拼接：只取文件名部分，防止通过 ?img= 跳转到任意 URL */
   var safe = String(name).replace(/[\\\/]/g, '');
   if (!safe) {
-    error.querySelector('span').textContent = '缺少图片参数，链接形如 view.html?img=xingkong.jpg';
+    error.querySelector('span').textContent = '缺少图片参数，链接形如 view.html#img=xingkong.jpg';
     error.classList.add('show');
     return;
   }
-  img.src = encodeURI(safe);
+
+  /* 图片与 view.html 同目录。页面可能以 /view.html、/view、/view/ 三种形式
+     被访问（托管平台的 URL 重写），统一去掉路径末端的页面名得到图片目录，
+     避免相对路径被解析到 /view/ 之下 */
+  var dir = location.pathname.replace(/view(?:\.html)?\/?$/, '');
+  if (dir === location.pathname) {
+    dir = location.pathname.replace(/[^\/]*$/, '');
+  }
+  img.src = encodeURI(dir + safe);
   title.textContent = decodeURIComponent(safe);
 
   img.addEventListener('error', function () {
